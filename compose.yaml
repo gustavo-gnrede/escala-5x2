@@ -1,6 +1,8 @@
 services:
   web:
     build: .
+    environment:
+      ESCALA_DEMO: ${ESCALA_DEMO:-0}
     ports:
       - "${PORTA:-8080}:80"
     volumes:

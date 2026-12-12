@@ -8,7 +8,7 @@ RUN apt-get update \
 
 COPY public/ /var/www/html/
 COPY app/ /var/www/app/
-COPY VERSION /var/www/VERSION
+COPY VERSION /var/www/app/VERSION
 RUN mkdir -p /var/www/app/dados \
     && chown -R www-data:www-data /var/www/app/dados \
     && chmod 700 /var/www/app/dados

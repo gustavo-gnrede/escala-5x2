@@ -11,6 +11,7 @@ const brData = s => s.split("-").reverse().join("/");
 const hm = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`; };
 
 function cpfValido(c) {
+  if ($("usarDemo") && c === "00000000000") return true;
   if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
   for (const t of [9, 10]) {
     let s = 0; for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
@@ -22,6 +23,11 @@ function cpfValido(c) {
 const cpfInput = $("cpf");
 const campo = $("campo"), btn = $("entrar"), btnTxt = $("btnTxt");
 const reduz = matchMedia("(prefers-reduced-motion: reduce)");
+$("usarDemo")?.addEventListener("click", () => {
+  cpfInput.value = "000.000.000-00";
+  cpfInput.dispatchEvent(new Event("input"));
+  $("form").requestSubmit();
+});
 
 function atualizaCampo() {
   const d = cpfInput.value.replace(/\D/g, "").slice(0, 11);
@@ -31,7 +37,8 @@ function atualizaCampo() {
   campo.classList.toggle("valido", ok);
   btn.classList.toggle("espera", !ok);
   btn.classList.toggle("pronto", ok);
-  $("dicaTxt").textContent = d.length === 11 && !ok ? "Esse CPF não confere, revise os números"
+  $("dicaTxt").textContent = d === "00000000000" && ok ? "CPF fictício de demonstração"
+    : d.length === 11 && !ok ? "Esse CPF não confere, revise os números"
     : ok ? "CPF completo, pode tocar em Ver minha escala" : "Só os números, o ponto e o traço entram sozinhos";
   return { d, ok };
 }

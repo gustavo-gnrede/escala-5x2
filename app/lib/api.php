@@ -12,7 +12,8 @@ const URL_ATUALIZAR = 'https://github.com/gustavo-gnrede/escala-5x2/blob/main/RE
 /** Consulta somente o arquivo público de versão; nenhuma informação da instalação é enviada. */
 function estado_atualizacao(): array
 {
-    $instalada = trim((string)@file_get_contents(dirname(APP_DIR) . '/VERSION'));
+    $arquivoVersao = is_file(APP_DIR . '/VERSION') ? APP_DIR . '/VERSION' : dirname(APP_DIR) . '/VERSION';
+    $instalada = trim((string)@file_get_contents($arquivoVersao));
     if (!preg_match('/^\d+\.\d+\.\d+$/', $instalada)) $instalada = 'desconhecida';
     $ctx = stream_context_create(['http' => ['timeout' => 4, 'follow_location' => 0,
         'header' => "User-Agent: PortalDeEscalas/1.0\r\nAccept: text/plain\r\n"]]);
@@ -437,7 +438,7 @@ function rodar_api(): void
         if ($metodo === 'GET' && $rota === 'logo') {
             $l = ler_json(ARQ_DADOS)['config']['marca']['logo'] ?? '';
             $arq = preg_match('/^logo(-[0-9a-f]{8})?\.(png|jpg|webp)$/', $l) ? DADOS_DIR . '/' . $l : '';
-            if (!$arq || !is_file($arq)) $arq = APP_DIR . '/logo.svg';
+            if (!$arq || !is_file($arq)) $arq = is_file(APP_DIR . '/logo.png') ? APP_DIR . '/logo.png' : APP_DIR . '/logo.svg';
             $tipo = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'webp' => 'image/webp', 'svg' => 'image/svg+xml'][pathinfo($arq, PATHINFO_EXTENSION)];
             header("Content-Type: $tipo");
             header('Cache-Control: public, max-age=300');
@@ -449,6 +450,11 @@ function rodar_api(): void
             $espera = max(limite('cpf', $ip, 'ver'), limite('cpfg', '*', 'ver'));
             if ($espera) throw new Erro('Muitas tentativas. Tente de novo em ' . max(1, intdiv($espera, 60)) . ' min.', 429);
             $cpf = so_digitos(txt(corpo_json(), 'cpf', 14));
+            if (demo_ativo() && $cpf === '00000000000') {
+                require_once __DIR__ . '/demo.php';
+                responder_json(200, escala_demo());
+                return;
+            }
             if (!cpf_valido($cpf)) throw new Erro('CPF inválido. Confira os números.');
             $r = com_trava(function () use ($cpf) {
                 $d = ler_json(ARQ_DADOS);

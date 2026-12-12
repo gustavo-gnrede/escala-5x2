@@ -34,6 +34,12 @@ Também é possível definir `ESCALA_APP` com o caminho absoluto de `app/` se el
 
 O gerador ajuda a montar a escala, mas o RH deve conferir regras trabalhistas, acordos coletivos, cobertura de turnos e feriados aplicáveis. A instalação não traz feriados pré-cadastrados.
 
+## Demonstração
+
+Teste a [escala fictícia de Ana Exemplo](https://gnrede.com.br/escala/) usando o botão **Abrir demonstração** ou o CPF de teste **000.000.000-00**. O calendário cobre um ano completo e inclui férias de 1º a 30 de julho. Esse CPF é deliberadamente inválido e não representa uma pessoa real. A demonstração não consulta nem altera os dados de colaboradores da instalação.
+
+Em uma instalação clonada, a demonstração vem desativada. Para ativá-la com Docker, adicione `ESCALA_DEMO=1` ao arquivo `.env` e execute `docker compose up -d`. Sem Docker, crie o arquivo vazio `app/demo.enabled` fora da raiz pública. Remova essa configuração para ocultar a demonstração.
+
 ## Atualizar
 
 O painel administrativo mostra a versão instalada em **Conta → Atualizações**. Ao entrar, ele consulta o arquivo público `VERSION` deste repositório e avisa quando há uma versão mais recente. O botão **Verificar agora** repete a consulta. O painel não instala código automaticamente; a atualização é feita no servidor.

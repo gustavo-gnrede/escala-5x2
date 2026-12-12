@@ -58,6 +58,13 @@ header('Content-Type: text/html; charset=utf-8');
         <p class="nota">Só abre com o seu CPF. Dúvida ou troca de folga: fale com o RH</p>
       </div>
     </form>
+    <?php if (demo_ativo()): ?>
+    <div class="demo-box">
+      <strong>Experimente uma escala fictícia</strong>
+      <p>Ana Exemplo · CPF 000.000.000-00 · ano completo com férias em julho.</p>
+      <button id="usarDemo" class="demo-botao" type="button">Abrir demonstração</button>
+    </div>
+    <?php endif; ?>
   </section>
 
   <section id="painel" hidden>

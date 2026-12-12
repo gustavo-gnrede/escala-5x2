@@ -1,4 +1,5 @@
 /app/dados/
+/app/demo.enabled
 /.env
 /.DS_Store
 *.log

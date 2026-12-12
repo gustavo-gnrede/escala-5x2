@@ -17,6 +17,12 @@ define('SESSAO_OCIOSA', 30 * 60);
 define('SESSAO_MAX', 8 * 3600);
 define('MAX_CORPO', 64 * 1024);
 
+/** Demonstração pública ativada explicitamente pela instalação. */
+function demo_ativo(): bool
+{
+    return getenv('ESCALA_DEMO') === '1' || is_file(APP_DIR . '/demo.enabled');
+}
+
 final class Erro extends Exception
 {
     public function __construct(string $msg, public int $status = 400, public array $extra = [])
