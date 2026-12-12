@@ -1,6 +1,7 @@
 .git
 .env
 app/dados
+app/demo-source.json
 *.log
 *.bak
 *.tmp

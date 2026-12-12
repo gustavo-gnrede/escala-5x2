@@ -4,8 +4,46 @@ declare(strict_types=1);
 
 const CPF_DEMO = '00000000000';
 
+/** Fonte opcional e privada: usa a mesma escala e as mesmas regras de um colaborador. */
+function escala_demo_de_fonte(): ?array
+{
+    $arquivo = APP_DIR . '/demo-source.json';
+    if (!is_file($arquivo)) return null;
+    $id = ler_json($arquivo)['id'] ?? null;
+    if (!is_string($id) || $id === '') return null;
+    $dados = ler_json(ARQ_DADOS);
+    $fonte = null;
+    foreach ($dados['funcionarios'] as $f) if ($f['id'] === $id) $fonte = $f;
+    if (!$fonte) return null;
+
+    // Estas férias pertencem apenas à cópia em memória usada na demonstração.
+    $dados['ferias'][] = ['id' => 'ferias-demo', 'func' => $id,
+                          'inicio' => '2027-07-05', 'fim' => '2027-08-03'];
+    $ultimaRegra = normalizar_regra(end($dados['regras']));
+    $ultimaRegra['desde'] = '2027-12-13';
+    $ultimaRegra['nome'] = 'Escala 5x2 · 40h';
+    $ultimaRegra['horas_dia'] = 8.0;
+    $ultimaRegra['horario']['saida'] = '18:00';
+    $dados['regras'][] = $ultimaRegra;
+
+    if ($dados['config']['gerado_ate'] < '2027-12-31') {
+        gerar($dados, dn($dados['config']['gerado_ate']) + 1, dn('2027-12-31'));
+    }
+    $escala = escala_colaborador($dados, $fonte['cpf']);
+    if ($escala === null) return null;
+    $inicio = '2026-12-16';
+    $escala['dias'] = substr($escala['dias'], dn($inicio) - dn($escala['inicio']),
+                            dn('2027-12-31') - dn($inicio) + 1);
+    $escala['inicio'] = $inicio;
+    $escala['nome'] = 'Ana';
+    $escala['atualizado_em'] = date('Y-m-d\TH:i:s');
+    unset($escala['_func']);
+    return $escala;
+}
+
 function escala_demo(): array
 {
+    if ($escala = escala_demo_de_fonte()) return $escala;
     $ano = 2027;
     $inicio = dn('2026-12-16');
     $fim = dn($ano . '-12-31');
