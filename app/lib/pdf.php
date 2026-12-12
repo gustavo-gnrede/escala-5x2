@@ -144,7 +144,7 @@ function pdf_escala(array $dados, string $de, string $ate, ?string $so = null): 
     $logoArq = APP_DIR . '/logo.png';
     if (!empty($marca['logo']) && preg_match('/^logo-[0-9a-f]{8}\.(png|jpg|webp)$/', $marca['logo']) && is_file(DADOS_DIR . '/' . $marca['logo'])) $logoArq = DADOS_DIR . '/' . $marca['logo'];
     $logo = $pdf->logo($logoArq);
-    $COR = ['t' => ['#FFFFFF', '#1A1A1A', 'T'], 'f' => [$corM, '#FFFFFF', 'F'], 'd' => ['#E2E2E2', '#404040', 'D'],
+    $COR = ['t' => ['#FFFFFF', '#1A1A1A', 'T'], 'f' => [$corM, '#FFFFFF', 'F'], 'd' => [$corM, '#FFFFFF', 'D'],
             'h' => ['#1A1A1A', '#FFFFFF', 'FER'], 'v' => ['#DCE6F0', '#1F3B5A', 'FÉR'], 'n' => ['#F4F4F4', '#B0B0B0', '–']];
     $M = 28.0;
     $LARG = Pdf::L - 2 * $M;

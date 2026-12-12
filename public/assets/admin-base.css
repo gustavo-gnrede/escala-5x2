@@ -45,8 +45,7 @@ button { font-family: inherit; cursor: pointer; }
 .dia .n { font-weight: 700; font-size: 15px; }
 .dia .s { font-size: 11px; font-weight: 700; line-height: 1.2; }
 .dia.vazio { border: 0; background: transparent; }
-.dia.f, .c-f { background: var(--laranja); border-color: var(--laranja); color: #fff; }
-.dia.d, .c-d { background: #E2E2E2; color: #404040; }
+.dia.f, .dia.d, .c-f, .c-d { background: var(--laranja); border-color: var(--laranja); color: #fff; }
 .dia.h, .c-h { background: var(--grafite); border-color: var(--grafite); color: #fff; }
 .dia.v, .c-v { background: var(--azul-bg); color: var(--azul); border-color: #C5D4E3; }
 .dia.n { background: transparent; color: #BDBDBD; border-style: dashed; }
@@ -54,8 +53,7 @@ button { font-family: inherit; cursor: pointer; }
 .legenda { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-size: 13px; color: var(--cinza); }
 .legenda span { display: inline-flex; align-items: center; gap: 6px; }
 .legenda i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--linha); background: #fff; }
-.legenda i.c-f { background: var(--laranja); border-color: var(--laranja); }
-.legenda i.c-d { background: #E2E2E2; }
+.legenda i.c-f, .legenda i.c-d { background: var(--laranja); border-color: var(--laranja); }
 .legenda i.c-h { background: var(--grafite); border-color: var(--grafite); }
 .legenda i.c-v { background: var(--azul-bg); border-color: #C5D4E3; }
 .legenda i.c-n { background: #f0f0f0; }

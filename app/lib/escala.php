@@ -159,8 +159,8 @@ final class Calendario
     public function codigo(string $id, int $x): string
     {
         $b = $this->base($id, $x);
-        // folga que cai em feriado aparece como folga (a cor da folga prevalece)
-        return (($b === 't' || $b === 'h') && $this->temFolga($id, $x)) ? 'f' : $b;
+        // folga prevalece sobre feriado e domingo de descanso
+        return (($b === 't' || $b === 'h' || $b === 'd') && $this->temFolga($id, $x)) ? 'f' : $b;
     }
 
     public function faixa(string $id, ?int $ini = null, ?int $fim = null): string
@@ -291,7 +291,7 @@ function gerar(array &$dados, int $de, int $ate): array
                 if ($cal->emFerias($id, $x)) $ferias = true;
                 if ($cal->empregado($id, $x) && $cal->regra($x)['desde'] === $R['desde']) $ativos++;
                 $b = $cal->base($id, $x);
-                if ($b === 'd' || ($cal->temFolga($id, $x) && in_array($b, ['t', 'h'], true))) $tem++;
+                if (($b === 'd' && !$cal->temFolga($id, $x)) || ($cal->temFolga($id, $x) && in_array($b, ['t', 'h', 'd'], true))) $tem++;
                 if ($x < $de || $cal->regra($x)['desde'] !== $R['desde'] || $cal->temFolga($id, $x) || isset($cal->bloq[$id][iso($x)])) continue;
                 if ($b === 't' || ($b === 'h' && $R['folga_em_feriado'])) $cands[] = $x;
             }
@@ -413,7 +413,7 @@ function problemas(array $dados, ?int $desde = null): array
                 if ($cal->emFerias($id, $x)) $ferias = true;
                 if ($cal->empregado($id, $x) && $cal->regra($x)['desde'] === $R['desde']) $ativos++;
                 $b = $cal->base($id, $x);
-                if ($b === 'd' || ($cal->temFolga($id, $x) && in_array($b, ['t', 'h'], true))) $tem++;
+                if (($b === 'd' && !$cal->temFolga($id, $x)) || ($cal->temFolga($id, $x) && in_array($b, ['t', 'h', 'd'], true))) $tem++;
             }
             if ($ferias || $ativos < 3 || $dom > $fim) continue;
             if ($tem < $R['folgas_semana']) $add('aviso', $seg, $cal->nome($id) . ": $tem de {$R['folgas_semana']} descansos na semana de " . br($seg));
@@ -453,7 +453,7 @@ function avaliar_folga(array $dados, string $id, int $x, array $sem): array
     $cal = new Calendario($dados);
     $R = $cal->regra($x);
     $b = $cal->base($id, $x);
-    $nomes = ['n' => 'fora do quadro', 'v' => 'férias', 'd' => 'domingo de descanso'];
+    $nomes = ['n' => 'fora do quadro', 'v' => 'férias'];
     if (isset($nomes[$b])) return [[br($x) . ' não pode ser folga: ' . $nomes[$b] . '.'], [], false];
     if ($b === 'h' && !$R['folga_em_feriado']) return [[br($x) . ' é feriado e a regra atual não permite folga em feriado.'], [], false];
     foreach ($sem as $s) unset($cal->folgas[$id][$s]);
@@ -468,6 +468,8 @@ function avaliar_folga(array $dados, string $id, int $x, array $sem): array
         if (count($outros) + 1 > $R['max_folgas_mesmo_dia']) $avisos[] = implode(', ', $outros) . ' também folga em ' . br($x) . '.';
         $seq = $cal->sequenciaDescanso($id, $x);
         if ($seq > $R['max_descanso_seguido']) $avisos[] = "Forma $seq dias seguidos de descanso (limite {$R['max_descanso_seguido']}).";
+    } elseif ($b === 'd') {
+        $avisos[] = 'Folga no domingo de descanso: mantém a cor de folga.';
     } else {
         $avisos[] = 'Folga em feriado: não gera folga extra.';
     }
@@ -479,7 +481,7 @@ function avaliar_folga(array $dados, string $id, int $x, array $sem): array
     $tem = 0;
     for ($y = segunda($x); $y < segunda($x) + 7; $y++) {
         $bb = $cal->base($id, $y);
-        if ($bb === 'd' || ($cal->temFolga($id, $y) && in_array($bb, ['t', 'h'], true))) $tem++;
+        if ($bb === 'd' || ($cal->temFolga($id, $y) && in_array($bb, ['t', 'h', 'd'], true))) $tem++;
     }
     if ($tem > $R['folgas_semana']) $avisos[] = "Fica com $tem descansos nesta semana (regra: {$R['folgas_semana']}).";
     return [$erros, $avisos, true];

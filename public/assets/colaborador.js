@@ -173,7 +173,9 @@ function montar(p) {
       const c = item ? item.c : "n";
       const fer = p.feriados[iso(data)];
       const cel = el("div", `dia ${c}${iso(data) === iso(hoje) ? " hoje" : ""}`);
-      cel.title = fer ? (c === "f" ? `Folga · feriado: ${fer}` : `Feriado: ${fer}`) : ROTULO[c];
+      const domingo = data.getDay() === 0;
+      cel.title = c === "f" ? ["Folga", domingo ? "domingo" : null, fer ? `feriado: ${fer}` : null].filter(Boolean).join(" · ")
+        : fer ? `Feriado: ${fer}` : ROTULO[c];
       const rot = (c === "t" || c === "d") ? "" : (c === "f" ? "Folga" : ROTULO[c]);
       cel.append(el("span", "n", dd), el("span", "s", rot));
       cal.append(cel);

@@ -208,7 +208,8 @@ function renderEscala() {
       const c = codigo(f, d);
       if (c === "t") { trab++; horas += regraEm(d).horas_dia || 0; }
       if (c === "f") folg++;
-      const tit = `${primeiro(f.nome)} · ${br(d)} · ${S.feriados[d] ? (c === "f" ? "Folga no feriado: " : "Feriado: ") + S.feriados[d] : ROT[c]}${manuais.has(d) ? " (marcada à mão)" : ""}`;
+      const domingo = new Date(d + "T00:00:00Z").getUTCDay() === 0;
+      const tit = `${primeiro(f.nome)} · ${br(d)} · ${c === "f" ? (S.feriados[d] ? (domingo ? "Folga no domingo e feriado: " : "Folga no feriado: ") + S.feriados[d] : (domingo ? "Folga no domingo" : ROT[c])) : (S.feriados[d] ? "Feriado: " + S.feriados[d] : ROT[c])}${manuais.has(d) ? " (marcada à mão)" : ""}`;
       return h("td", { class: `cel ${c}${manuais.has(d) ? " m" : ""}`, title: tit, dataset: { f: f.id, d }, tabindex: c === "n" ? null : "0" }, LETRA[c]);
     });
     const sit = f.desligamento ? `desligado ${br(f.desligamento)}` : (f.admissao && f.admissao > ini ? `admissão ${br(f.admissao)}` : f.sexo);
@@ -267,7 +268,7 @@ function abrirMenuDia(td) {
   const itens = [];
   const passado = d < S.hoje;
   const op = (texto, corpo, msg) => itens.push(h("button", { type: "button", role: "menuitem", onclick: () => { fecharMenuDia(); acao("folga", { func: f.id, data: d, ...corpo }, msg); } }, texto));
-  if (c === "t" || (c === "h" && R.folga_em_feriado)) {
+  if (c === "t" || c === "d" || (c === "h" && R.folga_em_feriado)) {
     for (const s of folgasSemana) op(`Mover para cá a folga de ${SEMC[dsem(dnum(s))]} ${brc(s)}`, { op: "marcar", substituir: [s] }, `Folga de ${primeiro(f.nome)} movida para ${brc(d)}.`);
     op(folgasSemana.length ? "Marcar folga extra neste dia" : "Marcar folga neste dia", { op: "marcar", substituir: [] }, `Folga marcada: ${primeiro(f.nome)} em ${brc(d)}.`);
   }
