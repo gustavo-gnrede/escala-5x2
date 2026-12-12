@@ -6,8 +6,8 @@ const CPF_DEMO = '00000000000';
 
 function escala_demo(): array
 {
-    $ano = (int)date('Y') + ((int)date('n') >= 11 ? 1 : 0);
-    $inicio = dn($ano . '-01-01');
+    $ano = 2027;
+    $inicio = dn('2026-12-16');
     $fim = dn($ano . '-12-31');
     $feriasInicio = dn($ano . '-07-05');
     $feriasFim = dn($ano . '-08-03');
@@ -15,7 +15,7 @@ function escala_demo(): array
     // Trabalha no primeiro e no terceiro domingo disponível de cada mês.
     // Durante as férias, julho ainda tem um domingo de trabalho antes do início.
     $domingosTrabalho = [];
-    for ($y = $ano - 1; $y <= $ano + 1; $y++) {
+    for ($y = 2026; $y <= $ano + 1; $y++) {
         for ($m = 1; $m <= 12; $m++) {
             $disponiveis = [];
             $ultimo = (int)gmdate('t', gmmktime(0, 0, 0, $m, 1, $y));
@@ -40,12 +40,20 @@ function escala_demo(): array
 
     $regra = REGRA_PADRAO;
     $regra['desde'] = iso($inicio);
-    $regra['nome'] = 'Demonstração 5x2';
+    $regra['nome'] = 'Demonstração 5x2 · 42h';
     $regra['domingo_aberto'] = true;
+    $regra['horas_dia'] = 8.4;
+    $regra['horario'] = ['entrada' => '08:00', 'almoco' => '12:00',
+                          'retorno' => '14:00', 'saida' => '18:24'];
+    $regra40 = $regra;
+    $regra40['desde'] = iso(segunda(dn('2027-12-16')));
+    $regra40['nome'] = 'Demonstração 5x2 · 40h';
+    $regra40['horas_dia'] = 8.0;
+    $regra40['horario']['saida'] = '18:00';
     $dados = [
         'config' => ['inicio' => iso($inicio), 'gerado_ate' => iso($fim),
                      'atualizado_em' => date('Y-m-d\TH:i:s')],
-        'regras' => [$regra],
+        'regras' => [$regra, $regra40],
         'funcionarios' => [[
             'id' => 'demo', 'nome' => 'ANA EXEMPLO', 'cpf' => CPF_DEMO,
             'sexo' => 'Outro', 'admissao' => iso($inicio), 'desligamento' => null,

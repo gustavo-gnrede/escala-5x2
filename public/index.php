@@ -61,7 +61,7 @@ header('Content-Type: text/html; charset=utf-8');
     <?php if (demo_ativo()): ?>
     <div class="demo-box">
       <strong>Experimente uma escala fictícia</strong>
-      <p>Ana Exemplo · CPF 000.000.000-00 · ano completo com férias agendadas.</p>
+      <p>Ana Exemplo · CPF 000.000.000-00 · escala desde 16/12/2026, com férias agendadas.</p>
       <a id="usarDemo" class="demo-botao" href="?demo=1">Abrir demonstração</a>
     </div>
     <?php endif; ?>

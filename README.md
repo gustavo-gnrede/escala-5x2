@@ -38,7 +38,7 @@ O gerador ajuda a montar a escala, mas o RH deve conferir regras trabalhistas, a
 
 ## Demonstração
 
-Teste a [escala fictícia de Ana Exemplo](https://gnrede.com.br/escala/?demo=1) usando o botão **Abrir demonstração** ou o CPF de teste **000.000.000-00**. O calendário cobre um ano completo, inclui férias de 5 de julho a 3 de agosto e mostra 1 a 2 domingos de trabalho por mês. O CPF é deliberadamente inválido e só funciona com a demonstração ativada. A demonstração não consulta nem altera os dados de colaboradores da instalação.
+Teste a [escala fictícia de Ana Exemplo](https://gnrede.com.br/escala/?demo=1) usando o botão **Abrir demonstração** ou o CPF de teste **000.000.000-00**. O calendário vai de **16/12/2026 a 31/12/2027**, com férias de 05/07 a 03/08/2027. Normalmente há folga no domingo e mais uma durante a semana. Em 1 a 2 domingos por mês há trabalho, com duas folgas na semana correspondente. São 5 dias de trabalho de 8h24 (42 horas semanais) até a semana anterior à transição; na semana de 13/12/2027 a jornada passa a 8 horas por dia (40 horas semanais), pois o novo teto entra em vigor em 16/12/2027. A jornada diária de 8h24 em uma aplicação real depende de acordo ou convenção coletiva, conforme a [Emenda Constitucional 141/2026](https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm). O CPF é deliberadamente inválido e só funciona com a demonstração ativada. A demonstração não consulta nem altera os dados de colaboradores da instalação.
 
 Em uma instalação clonada, a demonstração vem desativada. Para ativá-la com Docker, adicione `ESCALA_DEMO=1` ao arquivo `.env` e execute `docker compose up -d`. Sem Docker, crie o arquivo vazio `app/demo.enabled` fora da raiz pública. Remova essa configuração para ocultar a demonstração.
 
