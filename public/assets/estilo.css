@@ -65,7 +65,7 @@ main:has(#login:not([hidden])) { display: flex; flex-direction: column; }
 #login > .sub { margin-bottom: 24px; }
 .demo-box { background: var(--sup); border: 1px solid var(--linha); border-radius: var(--r-cartao); padding: 14px 16px; margin-top: 16px; font-size: 13px; }
 .demo-box p { margin: 5px 0 12px; color: var(--cinza); }
-.demo-botao { border: 1px solid var(--laranja); border-radius: var(--r-ctrl); background: var(--creme); color: var(--laranja-tinta); font-weight: 700; padding: 9px 14px; }
+.demo-botao { display: inline-block; border: 1px solid var(--laranja); border-radius: var(--r-ctrl); background: var(--creme); color: var(--laranja-tinta); font-weight: 700; padding: 9px 14px; text-decoration: none; }
 .icone-app {
   width: 48px; height: 48px; border-radius: 14px; margin-bottom: 16px;
   background: var(--creme); border: 1px solid var(--creme2); color: var(--laranja-tinta);

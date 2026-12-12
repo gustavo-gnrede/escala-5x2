@@ -23,11 +23,6 @@ function cpfValido(c) {
 const cpfInput = $("cpf");
 const campo = $("campo"), btn = $("entrar"), btnTxt = $("btnTxt");
 const reduz = matchMedia("(prefers-reduced-motion: reduce)");
-$("usarDemo")?.addEventListener("click", () => {
-  cpfInput.value = "000.000.000-00";
-  cpfInput.dispatchEvent(new Event("input"));
-  $("form").requestSubmit();
-});
 
 function atualizaCampo() {
   const d = cpfInput.value.replace(/\D/g, "").slice(0, 11);
@@ -113,6 +108,13 @@ function regraEm(regras, data) {
 
 function mostrar(p) {
   trocaTela("vai", () => montar(p));
+}
+
+if ($("usarDemo") && new URLSearchParams(location.search).get("demo") === "1") {
+  fetch("api.php?r=demo", { credentials: "same-origin" })
+    .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.erro || "Não foi possível abrir a demonstração"); return j; })
+    .then(mostrar)
+    .catch(e => erro(e.message));
 }
 
 function montar(p) {

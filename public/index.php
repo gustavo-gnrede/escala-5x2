@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/estilo.css?v=<?= @filemtime(__DIR__ . "/assets/estilo.css") ?>">
 <script src="assets/marca.js?v=<?= @filemtime(__DIR__ . "/assets/marca.js") ?>" defer></script>
-<script src="assets/colaborador.js?v=<?= @filemtime(__DIR__ . "/assets/colaborador.js") ?>" defer></script>
+<script src="assets/colaborador.js?v=<?= @filemtime(__DIR__ . "/assets/colaborador.js") ?>-demo2" defer></script>
 </head>
 <body>
 <header class="barra">
@@ -61,8 +61,8 @@ header('Content-Type: text/html; charset=utf-8');
     <?php if (demo_ativo()): ?>
     <div class="demo-box">
       <strong>Experimente uma escala fictícia</strong>
-      <p>Ana Exemplo · CPF 000.000.000-00 · ano completo com férias em julho.</p>
-      <button id="usarDemo" class="demo-botao" type="button">Abrir demonstração</button>
+      <p>Ana Exemplo · CPF 000.000.000-00 · ano completo com férias agendadas.</p>
+      <a id="usarDemo" class="demo-botao" href="?demo=1">Abrir demonstração</a>
     </div>
     <?php endif; ?>
   </section>

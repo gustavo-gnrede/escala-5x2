@@ -2,6 +2,8 @@
 
 Portal web em PHP para cadastrar colaboradores, definir regras e gerar escalas automaticamente. Inclui painel do RH, folgas manuais, férias, feriados, PDF e consulta individual por CPF. A instalação começa vazia, sem funcionários ou marca de uma empresa.
 
+**Teste online:** [abrir a escala fictícia](https://gnrede.com.br/escala/?demo=1) · CPF de demonstração: **000.000.000-00**.
+
 ## Instalação com Docker
 
 Requisitos: Docker com Compose. Na pasta do projeto:
@@ -36,7 +38,7 @@ O gerador ajuda a montar a escala, mas o RH deve conferir regras trabalhistas, a
 
 ## Demonstração
 
-Teste a [escala fictícia de Ana Exemplo](https://gnrede.com.br/escala/) usando o botão **Abrir demonstração** ou o CPF de teste **000.000.000-00**. O calendário cobre um ano completo e inclui férias de 1º a 30 de julho. Esse CPF é deliberadamente inválido e não representa uma pessoa real. A demonstração não consulta nem altera os dados de colaboradores da instalação.
+Teste a [escala fictícia de Ana Exemplo](https://gnrede.com.br/escala/?demo=1) usando o botão **Abrir demonstração** ou o CPF de teste **000.000.000-00**. O calendário cobre um ano completo, inclui férias de 5 de julho a 3 de agosto e mostra 1 a 2 domingos de trabalho por mês. O CPF é deliberadamente inválido e só funciona com a demonstração ativada. A demonstração não consulta nem altera os dados de colaboradores da instalação.
 
 Em uma instalação clonada, a demonstração vem desativada. Para ativá-la com Docker, adicione `ESCALA_DEMO=1` ao arquivo `.env` e execute `docker compose up -d`. Sem Docker, crie o arquivo vazio `app/demo.enabled` fora da raiz pública. Remova essa configuração para ocultar a demonstração.
 

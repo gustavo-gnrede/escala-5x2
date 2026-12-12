@@ -445,6 +445,11 @@ function rodar_api(): void
             readfile($arq);
             return;
         }
+        if ($metodo === 'GET' && $rota === 'demo' && demo_ativo()) {
+            require_once __DIR__ . '/demo.php';
+            responder_json(200, escala_demo());
+            return;
+        }
         if ($metodo === 'POST' && $rota === 'minha-escala') {
             $ip = ip();
             $espera = max(limite('cpf', $ip, 'ver'), limite('cpfg', '*', 'ver'));
