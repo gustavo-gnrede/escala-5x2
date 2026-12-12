@@ -1,0 +1,285 @@
+/* Minha Escala — app do colaborador.
+   Direção: app de bolso, calmo, exato. Cor da marca reservada para folga, hoje e ação.
+   Neutros tintados para o creme da marca. Grade de 4px. */
+:root {
+  --laranja: #F08E00; --laranja-borda: #C97600; --laranja-tinta: #8A4F00;
+  --creme: #FDF3E1; --creme2: #FBE7C6;
+  --tinta: #1A1A1A; --tinta-2: #4A4A4A; --cinza: #6B6B6B; --cinza-2: #A9A29A;
+  --linha: #E7E0D4; --fundo: #F6F3EE; --sup: #FFFFFF;
+  --azul-bg: #E3EAF2; --azul-borda: #CCD8E4; --azul: #1F3B5A; --verm: #A4101C;
+  --r-cartao: 16px; --r-ctrl: 10px; --r-dia: 10px;
+  --barra: 56px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  background: var(--sup);
+}
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  font-family: Lato, "Segoe UI", Roboto, system-ui, Arial, sans-serif; font-size: 15px; line-height: 1.45;
+  color: var(--tinta); background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+button, a, [role="tab"] { touch-action: manipulation; }
+button, [role="tab"], .dia { -webkit-user-select: none; user-select: none; }
+
+/* ── Barra do app (fixa, respeita o entalhe) ── */
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--sup); border-bottom: 1px solid var(--linha);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.barra-in {
+  max-width: 720px; margin: 0 auto; height: var(--barra);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; gap: 12px;
+}
+.barra img { height: 32px; width: auto; max-width: 120px; object-fit: contain; flex: none; }
+.barra .marca { min-width: 0; flex: 1; line-height: 1.2; }
+.barra .marca b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra .marca span { display: block; font-size: 12px; color: var(--cinza); }
+.sair {
+  flex: none; height: 36px; padding: 0 12px; border-radius: var(--r-ctrl);
+  background: none; border: 1px solid var(--linha); color: var(--tinta-2); font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: background-color .12s var(--ease), border-color .12s var(--ease);
+}
+.sair svg { width: 16px; height: 16px; }
+.sair:active { background: var(--fundo); }
+
+main {
+  flex: 1; width: 100%; max-width: 720px; margin: 0 auto;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+button { font-family: inherit; cursor: pointer; color: inherit; }
+input, select { font-family: inherit; }
+
+/* ── Tela de entrada: ocupa a tela, campo e botão ao alcance do polegar ── */
+main:has(#login:not([hidden])) { display: flex; flex-direction: column; }
+#login { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 420px; margin: 0 auto; padding-top: 24px; }
+#login > .sub { margin-bottom: 24px; }
+.icone-app {
+  width: 48px; height: 48px; border-radius: 14px; margin-bottom: 16px;
+  background: var(--creme); border: 1px solid var(--creme2); color: var(--laranja-tinta);
+  display: grid; place-items: center;
+}
+.icone-app svg { width: 24px; height: 24px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; font-weight: 600; letter-spacing: -.01em; }
+.sub { color: var(--cinza); margin: 0; font-size: 15px; }
+#form { display: flex; flex-direction: column; flex: 1; }
+label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 8px; color: var(--tinta-2); }
+.grande {
+  width: 100%; height: 56px; font-size: 20px; padding: 0 16px; color: var(--tinta);
+  background: var(--sup); border: 1px solid #CFC6B8; border-radius: var(--r-ctrl);
+  letter-spacing: .04em; font-variant-numeric: tabular-nums;
+  transition: border-color .12s var(--ease), box-shadow .12s var(--ease);
+}
+.grande::placeholder { color: var(--cinza-2); }
+.grande:focus { outline: none; border-color: var(--laranja-tinta); box-shadow: 0 0 0 3px var(--creme2); }
+.erro { color: var(--verm); font-size: 14px; margin-top: 8px; min-height: 20px; }
+.acoes { margin-top: auto; padding-top: 16px; }
+.btn {
+  width: 100%; height: 52px; border: 1px solid var(--laranja-borda); border-radius: var(--r-ctrl);
+  background: var(--laranja); color: var(--tinta); font-size: 17px; font-weight: 600;
+  transition: transform .1s var(--ease), background-color .12s var(--ease);
+}
+.btn:active { transform: scale(.98); background: #E08400; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn:focus-visible, .sair:focus-visible, .aba:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.nota { font-size: 13px; color: var(--cinza); margin: 12px 0 0; text-align: center; }
+
+/* ── Painel ── */
+.ola { margin: 8px 0 16px; }
+.ola h1 { font-size: 24px; margin-bottom: 4px; }
+.ola .sub { font-size: 14px; }
+
+.destaques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.dest { background: var(--sup); border: 1px solid var(--linha); border-radius: var(--r-cartao); padding: 12px 16px; min-width: 0; }
+.dest:first-child { grid-column: 1 / -1; background: var(--tinta); border-color: var(--tinta); color: #fff; padding: 16px; }
+.dest:first-child .rot, .dest:first-child .det { color: #C9C3BA; }
+.dest:first-child .val { font-size: 22px; }
+.dest .rot { font-size: 12px; font-weight: 600; color: var(--cinza); }
+.dest .val { font-size: 17px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.dest .det { font-size: 13px; color: var(--cinza); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.dest .det:empty { display: none; }
+/* número par de cartões depois do destaque: o último sozinho ocupa a linha toda */
+.dest:last-child:nth-child(even) { grid-column: 1 / -1; }
+
+.cartao { background: var(--sup); border: 1px solid var(--linha); border-radius: var(--r-cartao); padding: 16px; }
+
+/* Abas de mês: controle segmentado, rola na horizontal se houver muitos meses */
+.abas {
+  display: flex; gap: 4px; padding: 4px; margin: 0 0 12px; border-radius: 12px; background: var(--fundo);
+  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+}
+.abas::-webkit-scrollbar { display: none; }
+.aba {
+  flex: 1 0 auto; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent;
+  font-size: 14px; font-weight: 600; color: var(--cinza); white-space: nowrap; scroll-snap-align: start;
+  transition: background-color .12s var(--ease), color .12s var(--ease);
+}
+.aba[aria-selected="true"] { background: var(--sup); color: var(--tinta); box-shadow: 0 1px 2px rgba(26, 26, 26, .08), 0 0 0 1px var(--linha); }
+.resumo-mes { font-size: 13px; color: var(--cinza); margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal .sem { font-size: 11px; font-weight: 600; text-align: center; color: var(--cinza); padding: 4px 0 8px; }
+.dia {
+  aspect-ratio: 1 / 1.1; min-height: 44px; border-radius: var(--r-dia); padding: 6px;
+  border: 1px solid var(--linha); background: transparent;
+  display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+}
+.dia .n { font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.dia .s { font-size: 11px; font-weight: 600; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dia.vazio { border: 0; }
+/* Folga é o dia que importa: laranja da marca com tinta por cima (7:1). */
+.dia.f, .c-f { background: var(--laranja); border-color: var(--laranja-borda); color: var(--tinta); }
+.dia.d, .c-d { background: #EAE6DF; border-color: #DDD7CC; color: var(--tinta-2); }
+.dia.h, .c-h { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.dia.v, .c-v { background: var(--azul-bg); border-color: var(--azul-borda); color: var(--azul); }
+.dia.n { color: var(--cinza-2); border-style: dashed; }
+.dia.hoje { outline: 2px solid var(--tinta); outline-offset: 1px; }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-size: 13px; color: var(--cinza); }
+.legenda span { display: inline-flex; align-items: center; gap: 8px; }
+.legenda i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; border: 1px solid var(--linha); background: var(--sup); }
+.legenda i.c-f { background: var(--laranja); border-color: var(--laranja-borda); }
+.legenda i.c-d { background: #EAE6DF; border-color: #DDD7CC; }
+.legenda i.c-h { background: var(--tinta); border-color: var(--tinta); }
+.legenda i.c-v { background: var(--azul-bg); border-color: var(--azul-borda); }
+
+.horario { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 14px; }
+.horario:empty { display: none; }
+.horario b { font-weight: 600; }
+.horario table { border-collapse: separate; border-spacing: 0; width: 100%; margin-top: 8px; table-layout: fixed; }
+.horario th { font-size: 12px; font-weight: 600; color: var(--cinza); text-align: left; padding: 0 4px 4px 0; }
+.horario td { font-size: 15px; font-weight: 600; padding: 0 4px 0 0; font-variant-numeric: tabular-nums; }
+.horario .obs { color: var(--cinza); font-size: 13px; margin-top: 8px; }
+
+footer { text-align: center; font-size: 12px; color: var(--cinza); padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+footer:empty { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #E08400; }
+  .sair:hover { border-color: var(--tinta-2); }
+  .aba:hover:not([aria-selected="true"]) { color: var(--tinta); }
+}
+@media (min-width: 640px) {
+  main { padding-top: 24px; }
+  #login { justify-content: center; padding-top: 0; }
+  #form { flex: none; }
+  .acoes { margin-top: 8px; }
+  .destaques { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dest:first-child, .dest:last-child:nth-child(even) { grid-column: auto; }
+  .cartao { padding: 20px; }
+  .cal { gap: 6px; }
+  .dia { aspect-ratio: auto; min-height: 72px; padding: 8px; }
+  .dia .n { font-size: 15px; }
+  .dia .s { font-size: 11px; }
+}
+
+/* ════════════════ MOTION ════════════════
+   Uma curva só (ease-out forte). Entrada 400ms, troca de tela 320ms, feedback 120ms.
+   Só transform e opacity. Nada em loop. */
+:root {
+  --e-out: cubic-bezier(.23, 1, .32, 1);
+  --e-io: cubic-bezier(.77, 0, .175, 1);
+}
+
+/* ── Campo de CPF bem visível: caixa grande, ícone, progresso dos 11 dígitos ── */
+.campo-cpf { position: relative; }
+.campo-cpf .grande { height: 64px; font-size: 22px; padding: 0 52px 0 16px; border-width: 1.5px; }
+.campo-cpf .ok {
+  position: absolute; right: 14px; top: 20px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: #1E7A3E; color: #fff;
+  opacity: 0; transform: scale(.6);
+  transition: opacity .18s var(--e-out), transform .28s var(--e-out);
+}
+.campo-cpf .ok svg { width: 14px; height: 14px; }
+.campo-cpf.valido .ok { opacity: 1; transform: scale(1); }
+.campo-cpf.valido .grande { border-color: #1E7A3E; }
+.campo-cpf.valido .grande:focus { box-shadow: 0 0 0 3px #D6EEDD; }
+.progresso { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--linha); overflow: hidden; }
+.progresso i {
+  display: block; height: 100%; width: 100%; border-radius: 2px; background: var(--laranja);
+  transform-origin: left; transform: scaleX(var(--p, 0));
+  transition: transform .2s var(--e-out), background-color .2s var(--e-out);
+}
+.campo-cpf.valido + .progresso i { background: #1E7A3E; }
+.dica { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--cinza); font-variant-numeric: tabular-nums; }
+
+/* Erro: o campo balança uma vez (feedback), a mensagem entra de cima */
+.campo-cpf.balanca { animation: balanca .36s var(--e-out); }
+.campo-cpf.balanca .grande { border-color: var(--verm); }
+@keyframes balanca {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); } 40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(2px); }
+}
+.erro { transition: opacity .2s var(--e-out), transform .2s var(--e-out); }
+.erro:empty { opacity: 0; transform: translateY(-4px); }
+
+/* Botão: fica "aceso" quando o CPF está completo; aperto responde no toque */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform .12s var(--e-out), background-color .2s var(--e-out), opacity .2s var(--e-out), box-shadow .2s var(--e-out); }
+.btn.espera { opacity: .55; }
+.btn.pronto { box-shadow: 0 6px 16px -6px rgba(201, 118, 0, .55); }
+.btn .seta { width: 18px; height: 18px; transition: transform .2s var(--e-out); }
+.btn.pronto .seta { transform: translateX(3px); }
+.btn .gira { display: none; width: 18px; height: 18px; border: 2px solid rgba(26,26,26,.25); border-top-color: var(--tinta); border-radius: 50%; animation: gira .7s linear infinite; }
+.btn.carregando .gira { display: block; }
+.btn.carregando .seta { display: none; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* ── Entrada da tela de login (uma vez por visita) ── */
+.entra > * { animation: sobe .5s var(--e-out) both; animation-delay: calc(var(--i, 0) * 60ms + 60ms); }
+.entra .icone-app { animation-name: sobe-icone; }
+@keyframes sobe { from { opacity: 0; transform: translateY(12px); } }
+@keyframes sobe-icone { from { opacity: 0; transform: translateY(8px) scale(.9); } }
+
+/* ── Troca de tela (login ⇄ escala): View Transitions, barra fica parada ── */
+.barra { view-transition-name: barra; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: var(--e-out); }
+html.vai::view-transition-old(root) { animation-name: sai-esq; }
+html.vai::view-transition-new(root) { animation-name: entra-dir; }
+html.volta::view-transition-old(root) { animation-name: sai-dir; }
+html.volta::view-transition-new(root) { animation-name: entra-esq; }
+@keyframes sai-esq { to { opacity: 0; transform: translateX(-32px); } }
+@keyframes entra-dir { from { opacity: 0; transform: translateX(32px); } }
+@keyframes sai-dir { to { opacity: 0; transform: translateX(32px); } }
+@keyframes entra-esq { from { opacity: 0; transform: translateX(-32px); } }
+::view-transition-group(barra) { animation: none; }
+
+/* Fallback sem View Transitions: a tela nova desliza do lado certo */
+.tela-dir { animation: entra-dir .32s var(--e-out) both; }
+.tela-esq { animation: entra-esq .32s var(--e-out) both; }
+
+/* ── Painel: cartões em cascata, calendário desliza na direção do mês ── */
+.cascata > * { animation: sobe .42s var(--e-out) both; animation-delay: calc(var(--i, 0) * 50ms + 80ms); }
+.cal.prox, .cal.ant { will-change: transform; }
+.cal.prox { animation: mes-prox .26s var(--e-out); }
+.cal.ant { animation: mes-ant .26s var(--e-out); }
+@keyframes mes-prox { from { opacity: .2; transform: translateX(24px); } }
+@keyframes mes-ant { from { opacity: .2; transform: translateX(-24px); } }
+.dia.hoje { animation: hoje .5s var(--e-out) .35s both; }
+@keyframes hoje { from { outline-offset: 6px; outline-color: transparent; } }
+
+.aba { transition: background-color .2s var(--e-out), color .2s var(--e-out), box-shadow .2s var(--e-out), transform .12s var(--e-out); }
+.aba:active { transform: scale(.96); }
+.sair:active { transform: scale(.96); }
+.sair { transition: background-color .12s var(--e-out), border-color .12s var(--e-out), transform .12s var(--e-out), opacity .2s var(--e-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* menos movimento, não zero: mantém fades, tira deslocamento */
+  .entra > *, .cascata > *, .tela-dir, .tela-esq, .cal.prox, .cal.ant { animation-name: so-fade !important; }
+  .campo-cpf.balanca { animation: none; }
+  ::view-transition-old(root) { animation-name: so-fade-sai !important; }
+  ::view-transition-new(root) { animation-name: so-fade !important; }
+  .btn .gira { animation-duration: 1.4s; }
+  @keyframes so-fade { from { opacity: 0; } }
+  @keyframes so-fade-sai { to { opacity: 0; } }
+}

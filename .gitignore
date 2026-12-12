@@ -1,0 +1,6 @@
+/app/dados/
+/.env
+/.DS_Store
+*.log
+*.bak
+*.tmp

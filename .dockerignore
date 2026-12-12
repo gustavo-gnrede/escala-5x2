@@ -1,0 +1,6 @@
+.git
+.env
+app/dados
+*.log
+*.bak
+*.tmp

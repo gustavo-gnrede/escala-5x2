@@ -1,0 +1,55 @@
+# Portal de Escalas
+
+Portal web em PHP para cadastrar colaboradores, definir regras e gerar escalas automaticamente. Inclui painel do RH, folgas manuais, férias, feriados, PDF e consulta individual por CPF. A instalação começa vazia, sem funcionários ou marca de uma empresa.
+
+## Instalação com Docker
+
+Requisitos: Docker com Compose. Na pasta do projeto:
+
+```bash
+docker compose up -d --build
+docker compose exec --user www-data web php /var/www/app/cli.php usuario admin
+```
+
+O segundo comando pede a senha no terminal. Abra `http://localhost:8080/admin/`, entre com `admin` e configure marca, regras, feriados e colaboradores. O portal dos colaboradores fica em `http://localhost:8080/`. Para usar outra porta, crie um arquivo `.env` com `PORTA=8081` antes de iniciar.
+
+Os dados ficam no volume Docker `escala_dados` e sobrevivem à recriação do contêiner. Guarde uma cópia do volume antes de atualizar. Não execute `docker compose down -v` se quiser preservar os dados.
+
+## Instalação sem Docker
+
+Requisitos: PHP 8.2 ou superior, extensões `mbstring` e `gd`, servidor Apache com `.htaccess` habilitado. Configure a raiz pública do site como a pasta `public/`; a pasta `app/` deve ficar fora da raiz pública e ter `app/dados/` gravável pelo usuário do PHP. Execute como esse usuário:
+
+```bash
+php app/cli.php usuario admin
+```
+
+Também é possível definir `ESCALA_APP` com o caminho absoluto de `app/` se ela não estiver ao lado de `public/`. Para experimentar localmente, use `php -S localhost:8080 -t public` depois de criar o administrador; o servidor embutido é apenas para desenvolvimento.
+
+## Uso
+
+1. No painel administrativo, ajuste **Marca** e **Regras do gerador** para a empresa.
+2. Cadastre feriados locais e colaboradores. A escala é gerada ao cadastrar ou alterar dados.
+3. Confira **Verificação das regras** e ajuste conflitos antes de distribuir a escala.
+4. Entregue a URL do portal aos colaboradores. Cada pessoa consulta sua própria escala usando o CPF cadastrado.
+
+O gerador ajuda a montar a escala, mas o RH deve conferir regras trabalhistas, acordos coletivos, cobertura de turnos e feriados aplicáveis. A instalação não traz feriados pré-cadastrados.
+
+## Privacidade e segurança
+
+O acesso do colaborador usa somente o CPF. Quem souber o CPF cadastrado poderá consultar a escala dessa pessoa; avalie se esse nível de acesso atende à política da sua empresa antes de expor o portal à internet. O painel administrativo usa usuário e senha, sessões e limitação de tentativas. Em produção, use HTTPS.
+
+Nunca coloque `app/dados/` na raiz pública, nem envie essa pasta, backups, logs, senhas ou dados de funcionários ao Git. O `.gitignore` exclui os dados da instalação.
+
+## Administração
+
+```bash
+docker compose exec --user www-data web php /var/www/app/cli.php listar
+docker compose exec --user www-data web php /var/www/app/cli.php usuario outro_admin
+docker compose exec --user www-data web php /var/www/app/cli.php remover outro_admin
+```
+
+O projeto usa PHP e JavaScript sem dependências de aplicação. Os dados são arquivos JSON privados; não há banco de dados externo.
+
+## Licença
+
+MIT. Consulte [LICENSE](LICENSE).

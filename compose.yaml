@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${PORTA:-8080}:80"
+    volumes:
+      - escala_dados:/var/www/app/dados
+    restart: unless-stopped
+
+volumes:
+  escala_dados:
