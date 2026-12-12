@@ -52,6 +52,10 @@ header('Content-Type: text/html; charset=utf-8');
       <span class="quem" id="quem"></span>
     </nav>
     <div id="avisos" class="avisos" role="status"></div>
+    <div id="avisoAtualizacao" class="aviso-atualizacao" role="status" hidden>
+      <strong>Nova versão <span id="versaoNova"></span> disponível.</strong>
+      <a href="https://github.com/gustavo-gnrede/escala-5x2/blob/main/README.md#atualizar" target="_blank" rel="noopener noreferrer">Ver como atualizar</a>
+    </div>
 
     <!-- ESCALA -->
     <section data-painel="escala" class="cartao">
@@ -231,6 +235,10 @@ header('Content-Type: text/html; charset=utf-8');
     <!-- CONTA -->
     <section data-painel="conta" class="cartao" hidden>
       <h2>Conta</h2>
+      <h3>Atualizações</h3>
+      <p>Versão instalada: <strong id="versaoInstalada">—</strong></p>
+      <p id="estadoAtualizacao" class="dica" role="status">Aguardando verificação.</p>
+      <button class="sec" id="btnVerificarAtualizacao" type="button">Verificar agora</button>
       <h3>Trocar senha</h3>
       <form id="formSenha" class="form-grade">
         <div><label for="sAtual">Senha atual</label><input id="sAtual" class="campo" type="password" autocomplete="current-password" required></div>

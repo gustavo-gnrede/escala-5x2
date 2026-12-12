@@ -6,6 +6,23 @@ require_once __DIR__ . '/app.php';
 require_once __DIR__ . '/pdf.php';
 
 define('ARQ_ACESSOS', DADOS_DIR . '/acessos.log');
+const URL_VERSAO = 'https://raw.githubusercontent.com/gustavo-gnrede/escala-5x2/main/VERSION';
+const URL_ATUALIZAR = 'https://github.com/gustavo-gnrede/escala-5x2/blob/main/README.md#atualizar';
+
+/** Consulta somente o arquivo público de versão; nenhuma informação da instalação é enviada. */
+function estado_atualizacao(): array
+{
+    $instalada = trim((string)@file_get_contents(dirname(APP_DIR) . '/VERSION'));
+    if (!preg_match('/^\d+\.\d+\.\d+$/', $instalada)) $instalada = 'desconhecida';
+    $ctx = stream_context_create(['http' => ['timeout' => 4, 'follow_location' => 0,
+        'header' => "User-Agent: PortalDeEscalas/1.0\r\nAccept: text/plain\r\n"]]);
+    $resposta = @file_get_contents(URL_VERSAO, false, $ctx);
+    $publicada = is_string($resposta) ? trim($resposta) : '';
+    if (!preg_match('/^\d+\.\d+\.\d+$/', $publicada)) $publicada = null;
+    return ['instalada' => $instalada, 'publicada' => $publicada,
+            'nova' => $publicada !== null && $instalada !== 'desconhecida' && version_compare($publicada, $instalada, '>'),
+            'url' => URL_ATUALIZAR];
+}
 
 /** Registra a consulta do colaborador (sucesso ou CPF não encontrado). Nunca guarda o CPF inteiro. */
 function registrar_acesso(?array $f, string $cpf): void
@@ -500,6 +517,11 @@ function rodar_api(): void
                 return estado_admin($d);
             });
             responder_json(200, $est + ['usuario' => $s['usuario'], 'csrf' => $s['csrf']]);
+            return;
+        }
+        if ($metodo === 'GET' && $rota === 'atualizacao') {
+            sessao_admin(false);
+            responder_json(200, estado_atualizacao());
             return;
         }
         if ($metodo === 'GET' && $rota === 'auditoria') {

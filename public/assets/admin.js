@@ -111,9 +111,36 @@ function receber(j) {
 // ---------------------------------------------------------------- login
 function mostrarLogin(msg) {
   $("app").hidden = true; $("login").hidden = false;
+  $("avisoAtualizacao").hidden = true;
   $("erroLogin").textContent = msg || "";
   S = null;
 }
+
+async function verificarAtualizacao() {
+  const botao = $("btnVerificarAtualizacao");
+  botao.disabled = true;
+  $("estadoAtualizacao").textContent = "Verificando a versão publicada…";
+  try {
+    const info = await chamar("atualizacao");
+    $("versaoInstalada").textContent = info.instalada;
+    $("avisoAtualizacao").hidden = !info.nova;
+    if (info.nova) {
+      $("versaoNova").textContent = info.publicada;
+      $("estadoAtualizacao").textContent = `Nova versão ${info.publicada} disponível. Consulte as instruções antes de atualizar.`;
+    } else if (info.publicada === null) {
+      $("estadoAtualizacao").textContent = "Não foi possível consultar a versão publicada. Tente novamente mais tarde.";
+    } else if (info.instalada === "desconhecida") {
+      $("estadoAtualizacao").textContent = `Versão publicada: ${info.publicada}. O arquivo VERSION da instalação não foi encontrado.`;
+    } else {
+      $("estadoAtualizacao").textContent = `Você está na versão mais recente (${info.instalada}).`;
+    }
+  } catch (e) {
+    if (e.status !== 401) $("estadoAtualizacao").textContent = "Não foi possível verificar atualizações agora.";
+  } finally {
+    botao.disabled = false;
+  }
+}
+$("btnVerificarAtualizacao").addEventListener("click", verificarAtualizacao);
 
 $("formLogin").addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -133,6 +160,7 @@ async function iniciar() {
     const j = await chamar("estado");
     $("login").hidden = true; $("app").hidden = false;
     receber(j);
+    void verificarAtualizacao();
   } catch (e) { if (e.status !== 401) mostrarLogin(e.erro); }
 }
 

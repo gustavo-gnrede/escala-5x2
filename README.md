@@ -34,6 +34,21 @@ Também é possível definir `ESCALA_APP` com o caminho absoluto de `app/` se el
 
 O gerador ajuda a montar a escala, mas o RH deve conferir regras trabalhistas, acordos coletivos, cobertura de turnos e feriados aplicáveis. A instalação não traz feriados pré-cadastrados.
 
+## Atualizar
+
+O painel administrativo mostra a versão instalada em **Conta → Atualizações**. Ao entrar, ele consulta o arquivo público `VERSION` deste repositório e avisa quando há uma versão mais recente. O botão **Verificar agora** repete a consulta. O painel não instala código automaticamente; a atualização é feita no servidor.
+
+Antes de atualizar, faça backup dos dados. Em uma instalação Docker, na pasta clonada:
+
+```bash
+git pull --ff-only
+docker compose up -d --build
+```
+
+O volume `escala_dados` permanece intacto. Em uma instalação sem Docker, atualize os arquivos `public/`, `app/` e `VERSION`, preservando `app/dados/` e suas permissões. Mantenha `app/` fora da raiz pública. A verificação de versão requer acesso de saída por HTTPS a `raw.githubusercontent.com`; se a consulta falhar, o painel apenas mostrará que não conseguiu verificar.
+
+Ao publicar uma nova versão do projeto, aumente o número no arquivo `VERSION` no formato `MAJOR.MINOR.PATCH`.
+
 ## Privacidade e segurança
 
 O acesso do colaborador usa somente o CPF. Quem souber o CPF cadastrado poderá consultar a escala dessa pessoa; avalie se esse nível de acesso atende à política da sua empresa antes de expor o portal à internet. O painel administrativo usa usuário e senha, sessões e limitação de tentativas. Em produção, use HTTPS.
