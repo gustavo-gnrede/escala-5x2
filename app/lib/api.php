@@ -16,7 +16,7 @@ function estado_atualizacao(): array
     if (!preg_match('/^\d+\.\d+\.\d+$/', $instalada)) $instalada = 'desconhecida';
     $ctx = stream_context_create(['http' => ['timeout' => 4, 'follow_location' => 0,
         'header' => "User-Agent: PortalDeEscalas/1.0\r\nAccept: text/plain\r\n"]]);
-    $resposta = @file_get_contents(URL_VERSAO, false, $ctx);
+    $resposta = @file_get_contents(URL_VERSAO . '?check=' . time(), false, $ctx);
     $publicada = is_string($resposta) ? trim($resposta) : '';
     if (!preg_match('/^\d+\.\d+\.\d+$/', $publicada)) $publicada = null;
     return ['instalada' => $instalada, 'publicada' => $publicada,
